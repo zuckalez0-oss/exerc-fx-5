@@ -1,0 +1,48 @@
+package entities;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+
+public class OrderItem {
+    private Integer quantity;
+    private Double price;
+
+    public OrderItem(){
+
+    }
+    public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+    List<Product> prod = new ArrayList<>();
+
+    public OrderItem(Integer quantity, Double price) {
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public Double subTotal(){
+        return quantity*price;
+    }
+
+    public void addItem(Product product){
+        prod.add(product);
+    }
+    public void removeItem(Product product){
+        prod.remove(product);
+    }
+}
